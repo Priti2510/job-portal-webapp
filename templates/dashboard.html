@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Dashboard</h2>
+<a href="/logout" class="btn btn-danger mb-3">Logout</a>
+
+{% if role == 'employer' %}
+<h3>Post a Job</h3>
+<form method="POST" action="/post_job">
+    <input type="text" name="title" placeholder="Job Title" class="form-control mb-2" required>
+    <textarea name="description" placeholder="Job Description" class="form-control mb-2" required></textarea>
+    <input type="text" name="salary" placeholder="Salary" class="form-control mb-2">
+    <input type="text" name="location" placeholder="Location" class="form-control mb-2">
+    <input type="text" name="category" placeholder="Category" class="form-control mb-2">
+    <button type="submit" class="btn btn-primary">Post Job</button>
+</form>
+
+<h3>Your Job Listings</h3>
+<ul class="list-group">
+    {% for job in jobs %}
+    <li class="list-group-item">{{ job.title }} - {{ job.description }}</li>
+    {% endfor %}
+</ul>
+
+{% elif role == 'jobseeker' %}
+<h3>Available Jobs</h3>
+<ul class="list-group">
+    {% for job in jobs %}
+    <li class="list-group-item">
+        <h5>{{ job.title }}</h5>
+        <p>{{ job.description }}</p>
+        <a href="/apply/{{ job.id }}" class="btn btn-success btn-sm">Apply</a>
+    </li>
+    {% endfor %}
+</ul>
+
+{% endif %}
+{% endblock %}

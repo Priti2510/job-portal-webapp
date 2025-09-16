@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<a href="/logout" class="btn btn-danger mb-3">Logout</a>
+
+<h3>All Users</h3>
+<ul class="list-group mb-3">
+    {% for user in users %}
+    <li class="list-group-item">{{ user.username }} - {{ user.role }}</li>
+    {% endfor %}
+</ul>
+
+<h3>All Jobs</h3>
+<ul class="list-group">
+    {% for job in jobs %}
+    <li class="list-group-item">{{ job.title }} - {{ job.description }}</li>
+    {% endfor %}
+</ul>
+{% endblock %}
